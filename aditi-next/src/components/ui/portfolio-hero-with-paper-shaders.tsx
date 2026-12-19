@@ -223,7 +223,7 @@ const EXPERIENCE = [
     community: "NUV's student tech community",
     role: "Technical Team Leadership",
     bullets: [
-      { bold: "TetraTHON 2026", rest: ":  NUV's international Indo-French hackathon with 170+ participating teams; worked on the event website and the technical side of the event" },
+      { bold: "TetraTHON 2026", rest: ":  NUV's international Indo-French hackathon with 170+ registered teams; worked on the event website and the technical side of the event" },
       { bold: "Shipped a tool for the event", rest: ":  built the TETRAthon Photobooth, a real-time group photobooth, when rain moved the hackathon online" },
       { bold: "Team leadership", rest: ":  plan the technical team's work, guide teammates and coordinate tasks until they are delivered" },
     ]
@@ -583,7 +583,7 @@ export default function AditiPortfolio() {
                     <span className={isDarkMode ? "text-white/75" : "text-black/75"}>Second year · In progress</span>
                   </div>
                   <div className={`flex flex-wrap justify-between gap-2 font-mono text-sm sm:text-sm ${isDarkMode ? "text-white/75" : "text-black/75"}`}>
-                    <span>CGPA: 8.06</span>
+                    <span>CGPA: 7.95</span>
                     <span>B.Tech CSE</span>
                   </div>
                 </div>
@@ -890,7 +890,7 @@ export default function AditiPortfolio() {
               <div className="space-y-4">
                 {[
                   { label: "Email",    val: "aditi.atodaria@gmail.com",      href: "mailto:aditi.atodaria@gmail.com" },
-                  { label: "LinkedIn", val: "linkedin.com/in/aditi-atodaria", href: "https://www.linkedin.com/in/aditi-atodaria-ab94553b1/" },
+                  { label: "LinkedIn", val: "linkedin.com/in/aditi-atodaria", href: "https://www.linkedin.com/in/aditi-atodaria" },
                   { label: "GitHub",   val: "github.com/Aditi-Atodaria",      href: "https://github.com/Aditi-Atodaria" },
                 ].map((link, i) => (
                   <div key={i} className={`flex flex-col sm:flex-row sm:gap-6 sm:items-baseline gap-1 border-b pb-4 ${isDarkMode ? "border-white/12" : "border-black/15"}`}>
