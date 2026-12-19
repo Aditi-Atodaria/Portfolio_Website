@@ -19,7 +19,6 @@ type Project = {
   bullets: { bold: string; rest: string }[]
   stack: string[]
   github: string
-  demo?: string
 }
 
 const PROJECTS: Project[] = [
@@ -52,7 +51,6 @@ const PROJECTS: Project[] = [
     ],
     stack: ["JavaScript", "HTML5 Canvas", "Supabase", "Apps Script", "Vercel"],
     github: "https://github.com/Aditi-Atodaria/Photobooth",
-    demo: "https://tetrathon-photobooth.vercel.app/",
   },
    {
     name: "Plot Lifecycle Platform",
@@ -85,7 +83,6 @@ const PROJECTS: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Groq API", "Tavily API", "Supabase", "Cheerio"],
     github: "https://github.com/Aditi-Atodaria/TruthGuard",
-    demo: "https://truthguard-x9d1.vercel.app/",
   },
   {
     name: "Threadverse",
@@ -101,7 +98,6 @@ const PROJECTS: Project[] = [
     ],
     stack: ["Python", "Flask", "SQLite", "Jinja2", "JavaScript", "Groq API", "Authlib", "Werkzeug"],
     github: "https://github.com/Aditi-Atodaria/Threadverse-new",
-    demo: "https://threadverse-new.vercel.app/",
   },
   {
     name: "Stock Analyzer",
@@ -120,7 +116,7 @@ const PROJECTS: Project[] = [
 ]
 
 /**
- * Screenshots for the "Live demos" cards under the project carousel.
+ * Screenshots for the cards under the project carousel.
  * The first image of each project is the card cover; clicking it opens the pop-up carousel.
  */
 const GALLERY_IMAGES: Record<string, GalleryItem["images"]> = {
@@ -158,11 +154,10 @@ const GALLERY_IMAGES: Record<string, GalleryItem["images"]> = {
 
 const GALLERY_ITEMS: GalleryItem[] = ["TETRAthon Photobooth", "TruthGuard", "Threadverse"].map(name => ({
   name,
-  demo: PROJECTS.find(p => p.name === name)?.demo,
   images: GALLERY_IMAGES[name] ?? [],
 }))
 
-/** Plot Lifecycle Platform has no hosted demo, so its screenshots sit under the cabinet, left of the live demo cards. */
+/** Plot Lifecycle Platform's screenshots sit under the cabinet, left of the other screenshot cards. */
 const PLOT_GALLERY_ITEMS: GalleryItem[] = [
   { name: "Plot Lifecycle Platform", images: GALLERY_IMAGES["Plot Lifecycle Platform"] ?? [] },
 ]
@@ -769,25 +764,6 @@ export default function AditiPortfolio() {
                             </svg>
                             GitHub
                           </a>
-                          {p.demo && (
-                            <a
-                              href={p.demo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className={`flex items-center gap-2 font-mono text-sm px-3 sm:px-4 py-2 border transition-colors flex-shrink-0 ${
-                                isDarkMode
-                                  ? "border-white/40 text-white/90 bg-white/8 hover:bg-white/15"
-                                  : "border-black/60 text-black bg-black/6 hover:bg-black/12"
-                              }`}
-                            >
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                              </svg>
-                              Live Demo
-                            </a>
-                          )}
                         </div>
                       </div>
                     </article>
@@ -818,7 +794,7 @@ export default function AditiPortfolio() {
             </div>
             </div>
 
-            {/* Live demo cards — aligned with the carousel column */}
+            {/* Screenshot cards — aligned with the carousel column */}
             <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] xl:gap-x-[51px] mt-8 sm:mt-12">
               {/* Same width as one demo card. On xl it is pushed to the right edge of the 3fr cell and out into
                   the 51px column gap, so the space to the first demo card is the same 24px as between the demos.
